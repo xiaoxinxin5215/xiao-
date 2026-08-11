@@ -1,0 +1,55 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+<div class="mt-5 mb-5">
+    <h2>📁 记录分类</h2>
+    <p class="text-secondary">管理你的生活、学习记录</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- 卡片网格布局 -->
+<div class="row g-4">
+    {% for topic in topics %}
+    <!-- 桌面一行3张、手机一行1张 -->
+    <col-md-4 col-sm-6>
+        <div class="card shadow-md border-0 p-3 h-100" style="border-radius:12px;transition: 0.25s;">
+            <div class="card-body">
+                <h4>
+                    <a href="{% url 'learning_logs:topic' topic.id %}" style="text-decoration:none;color:#222;">
+                        {{ topic.text }}
+                    </a>
+                </h4>
+            </div>
+        </div>
+    </col-md-4>
+    {% empty %}
+    <div class="alert alert-light">
+        暂无笔记分类，快去创建第一个分类吧
+    </div>
+    {% endfor %}
+</div>
+
+<!-- 悬浮鼠标触碰上浮效果，加到script -->
+<script>
+document.querySelectorAll('.card').forEach(item=>{
+    item.onmouseover=()=>{
+        item.style.transform="translateY(-6px)";
+        item.style.boxShadow="0 8px 18px #0000001c"
+    }
+    item.onmouseout=()=>{
+        item.style.transform="translateY(0px)";
+        item.style.boxShadow="0 2px 8px #00000017"
+    }
+})
+</script>
+
+<!-- 美化新建话题按钮 -->
+<div class="mt-5">
+    <a class="btn btn-lg btn-success px-4" href="{% url 'learning_logs:new_topic' %}">
+        + 添加全新分类
+    </a>
+</div>
+
+{% endblock %}
+

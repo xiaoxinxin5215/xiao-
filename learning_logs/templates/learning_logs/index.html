@@ -1,0 +1,21 @@
+{% extends 'learning_logs/base.html' %} 
+{% load static %}
+
+{% block page_header %}
+ <div class="p-3 mb-4 bg-light border rounded">
+    <div class="container-fluid py-4">
+        <h1 class="display-3">欢迎使用小星⭐ 🌠️生活记录服务.</h1>
+
+        <p class="led">制作专属生活日志，在这里你可以记录各类主题。每当你记录一个主题时，就撰写一条记录以及
+          还可以为此上传相关图片来记录此刻，总结生活的精彩🎉.</p>
+        
+        <a class="btn btn-primary btn-lg mt-1"
+          href="{% url 'accounts:register' %}">注册 &raquo;</a>
+          </div>
+ </div>
+ <div class="item p-3 mb-4 bg-light border rounded">
+    <h4>更多工具</h4>
+    <p>功能:批量Excel处理 + 通用文件管理器(控制台程序，下载后本地运行主程序.py)</p>
+    <a href="{% static 'D:\web生活记录网站\Django项目文件\learning_logs\static\download\python,Excel自动化小工具.zip' %}">📥 直接下载自动化工具源码</a>
+</div>
+{% endblock page_header %}
